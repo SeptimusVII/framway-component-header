@@ -86,8 +86,13 @@
   }
   a {
     .navitem();
+    &:has(>i,>svg){
+		  display: inline-flex;
+    }
     &,&:hover{text-decoration: none; color: inherit;}
-    &:is(.btn){color: var(--btn-font-color);}
+    &[class*=btn] {
+      color: var(--btn-font-color);
+    }
   }
 }
 
@@ -116,7 +121,7 @@
       top: 100%;
       left: 50%;
       transform: translateX(-50%);
-      z-index: -1;
+      // z-index: -1;
       &.offset-right{
         left: auto;
         right: 0;
